@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Startup Research Agent{% endblock %}
+{% block content %}
+<div class="space-y-8">
+  <section class="grid gap-4 md:grid-cols-4">
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+      <p class="text-sm text-slate-400">Projects</p>
+      <p class="mt-2 text-3xl font-semibold">{{ project_count }}</p>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+      <p class="text-sm text-slate-400">Reports</p>
+      <p class="mt-2 text-3xl font-semibold">{{ report_count }}</p>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+      <p class="text-sm text-slate-400">Competitors</p>
+      <p class="mt-2 text-3xl font-semibold">{{ competitor_count }}</p>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+      <p class="text-sm text-slate-400">Trends</p>
+      <p class="mt-2 text-3xl font-semibold">{{ trend_count }}</p>
+    </div>
+  </section>
+
+  <section class="grid gap-8 lg:grid-cols-2">
+    <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6">
+      <h2 class="text-xl font-semibold">Research Projects</h2>
+      <div class="mt-4 space-y-4">
+        {% for project in projects %}
+        <article class="rounded-2xl border border-white/10 bg-white/5 p-4">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <h3 class="font-medium text-white">{{ project.name }}</h3>
+              <p class="text-sm text-slate-400">{{ project.industry|default:'Uncategorized' }}</p>
+            </div>
+            <span class="rounded-full bg-cyan-400/15 px-3 py-1 text-xs text-cyan-300">{{ project.status }}</span>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-3 text-sm text-slate-300">
+            <span>{{ project.competitor_count }} competitors</span>
+            <span>{{ project.trend_count }} trends</span>
+            <span>{{ project.report_count }} reports</span>
+          </div>
+        </article>
+        {% empty %}
+        <p class="text-sm text-slate-400">No projects yet. Create one through the API to start research.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6">
+      <h2 class="text-xl font-semibold">Latest Reports</h2>
+      <div class="mt-4 space-y-4">
+        {% for report in latest_reports %}
+        <article class="rounded-2xl border border-white/10 bg-white/5 p-4">
+          <h3 class="font-medium text-white">{{ report.title }}</h3>
+          <p class="mt-2 text-sm text-slate-400">{{ report.project.name }}</p>
+          <p class="mt-2 line-clamp-3 text-sm text-slate-300">{{ report.recommendations }}</p>
+        </article>
+        {% empty %}
+        <p class="text-sm text-slate-400">No reports generated yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
